@@ -1,0 +1,12 @@
+module com.course.traffic {
+    // Требуем модули JavaFX, которые мы используем
+    requires javafx.controls;
+    requires javafx.fxml;
+
+    // Требуем модуль для логирования
+    requires org.apache.logging.log4j;
+
+    // Открываем наш пакет для JavaFX, чтобы он мог получить доступ к классам
+    opens com.course.traffic to javafx.fxml, javafx.graphics;
+    exports com.course.traffic;
+}

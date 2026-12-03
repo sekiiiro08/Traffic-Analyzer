@@ -1,0 +1,72 @@
+2026-12-01 00:00:34 INFO  Receiver:34 - Приемник запущен на порту 8080
+2026-12-01 00:00:39 ERROR Receiver:62 - Ошибка в приемнике
+java.net.SocketTimeoutException: Accept timed out
+	at sun.nio.ch.NioSocketImpl.timedAccept(NioSocketImpl.java:708) ~[?:?]
+	at sun.nio.ch.NioSocketImpl.accept(NioSocketImpl.java:752) ~[?:?]
+	at java.net.ServerSocket.implAccept(ServerSocket.java:681) ~[?:?]
+	at java.net.ServerSocket.platformImplAccept(ServerSocket.java:647) ~[?:?]
+	at java.net.ServerSocket.implAccept(ServerSocket.java:623) ~[?:?]
+	at java.net.ServerSocket.implAccept(ServerSocket.java:580) ~[?:?]
+	at java.net.ServerSocket.accept(ServerSocket.java:538) ~[?:?]
+	at com.course.traffic.core.Receiver.run(Receiver.java:40) [classes/:?]
+	at java.lang.Thread.run(Thread.java:831) [?:?]
+2026-12-01 00:00:39 INFO  Receiver:74 - === Статистика приема ===
+2026-12-01 00:00:39 INFO  Receiver:75 - Принято пакетов: 0
+2026-12-01 00:00:39 INFO  Receiver:76 - Средняя задержка: 0,00 мс
+2026-12-01 00:00:39 INFO  Receiver:77 - Скорость приема: 0,00 Мбит/с
+2026-12-01 00:00:39 INFO  Receiver:78 - Всего получено: 0 байт
+2026-12-01 00:00:57 INFO  Generator:37 - Генератор запущен. Цель: localhost:8080, Пакетов: 1000, Размер: 1024 байт, Задержка: 10 мс
+2026-12-01 00:00:57 ERROR Generator:58 - Ошибка в генераторе
+java.net.ConnectException: Connection refused: connect
+	at sun.nio.ch.Net.connect0(Native Method) ~[?:?]
+	at sun.nio.ch.Net.connect(Net.java:576) ~[?:?]
+	at sun.nio.ch.Net.connect(Net.java:565) ~[?:?]
+	at sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:588) ~[?:?]
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:333) ~[?:?]
+	at java.net.Socket.connect(Socket.java:645) ~[?:?]
+	at java.net.Socket.connect(Socket.java:595) ~[?:?]
+	at java.net.Socket.<init>(Socket.java:519) ~[?:?]
+	at java.net.Socket.<init>(Socket.java:293) ~[?:?]
+	at com.course.traffic.core.Generator.run(Generator.java:40) [classes/:?]
+	at java.lang.Thread.run(Thread.java:831) [?:?]
+2026-12-01 00:03:02 INFO  Receiver:34 - Приемник запущен на порту 8080
+2026-12-01 00:03:03 INFO  Generator:37 - Генератор запущен. Цель: localhost:8080, Пакетов: 1000, Размер: 1024 байт, Задержка: 10 мс
+2026-12-01 00:03:03 INFO  Receiver:43 - Клиент подключен: /127.0.0.1
+2026-12-01 00:03:14 INFO  Generator:56 - Генератор завершил отправку.
+2026-12-01 00:03:14 INFO  Receiver:56 - Клиент отключился.
+2026-12-01 00:03:14 INFO  Receiver:74 - === Статистика приема ===
+2026-12-01 00:03:14 INFO  Receiver:75 - Принято пакетов: 1000
+2026-12-01 00:03:14 INFO  Receiver:76 - Средняя задержка: 0,12 мс
+2026-12-01 00:03:14 INFO  Receiver:77 - Скорость приема: 0,67 Мбит/с
+2026-12-01 00:03:14 INFO  Receiver:78 - Всего получено: 1024000 байт
+2026-12-01 00:06:59 INFO  Receiver:34 - Приемник запущен на порту 8080
+2026-12-01 00:07:00 INFO  Generator:37 - Генератор запущен. Цель: localhost:8080, Пакетов: 1000, Размер: 1024 байт, Задержка: 10 мс
+2026-12-01 00:07:00 INFO  Receiver:43 - Клиент подключен: /127.0.0.1
+2026-12-01 00:07:11 INFO  Generator:56 - Генератор завершил отправку.
+2026-12-01 00:07:11 INFO  Receiver:56 - Клиент отключился.
+2026-12-01 00:07:11 INFO  Receiver:74 - === Статистика приема ===
+2026-12-01 00:07:11 INFO  Receiver:75 - Принято пакетов: 1000
+2026-12-01 00:07:11 INFO  Receiver:76 - Средняя задержка: 0,14 мс
+2026-12-01 00:07:11 INFO  Receiver:77 - Скорость приема: 0,66 Мбит/с
+2026-12-01 00:07:11 INFO  Receiver:78 - Всего получено: 1024000 байт
+2026-12-01 00:16:38 INFO  Receiver:34 - РџСЂРёРµРјРЅРёРє Р·Р°РїСѓС‰РµРЅ РЅР° РїРѕСЂС‚Сѓ 8080
+2026-12-01 00:16:39 INFO  Generator:37 - Р“РµРЅРµСЂР°С‚РѕСЂ Р·Р°РїСѓС‰РµРЅ. Р¦РµР»СЊ: localhost:8080, РџР°РєРµС‚РѕРІ: 1000, Р Р°Р·РјРµСЂ: 1024 Р±Р°Р№С‚, Р—Р°РґРµСЂР¶РєР°: 10 РјСЃ
+2026-12-01 00:16:39 INFO  Receiver:43 - РљР»РёРµРЅС‚ РїРѕРґРєР»СЋС‡РµРЅ: /127.0.0.1
+2026-12-01 00:16:50 INFO  Generator:56 - Р“РµРЅРµСЂР°С‚РѕСЂ Р·Р°РІРµСЂС€РёР» РѕС‚РїСЂР°РІРєСѓ.
+2026-12-01 00:16:50 INFO  Receiver:56 - РљР»РёРµРЅС‚ РѕС‚РєР»СЋС‡РёР»СЃСЏ.
+2026-12-01 00:16:50 INFO  Receiver:74 - === РЎС‚Р°С‚РёСЃС‚РёРєР° РїСЂРёРµРјР° ===
+2026-12-01 00:16:50 INFO  Receiver:75 - РџСЂРёРЅСЏС‚Рѕ РїР°РєРµС‚РѕРІ: 1000
+2026-12-01 00:16:50 INFO  Receiver:76 - РЎСЂРµРґРЅСЏСЏ Р·Р°РґРµСЂР¶РєР°: 0,14 РјСЃ
+2026-12-01 00:16:50 INFO  Receiver:77 - РЎРєРѕСЂРѕСЃС‚СЊ РїСЂРёРµРјР°: 0,67 РњР±РёС‚/СЃ
+2026-12-01 00:16:50 INFO  Receiver:78 - Р’СЃРµРіРѕ РїРѕР»СѓС‡РµРЅРѕ: 1024000 Р±Р°Р№С‚
+2026-12-01 00:29:36 INFO  Receiver:45 - РџСЂРёРµРјРЅРёРє Р·Р°РїСѓС‰РµРЅ РЅР° РїРѕСЂС‚Сѓ 8080
+2026-12-01 00:29:37 INFO  Generator:49 - Р“РµРЅРµСЂР°С‚РѕСЂ Р·Р°РїСѓС‰РµРЅ. Р¦РµР»СЊ: localhost:8080, РџР°РєРµС‚РѕРІ: 1000, Р Р°Р·РјРµСЂ: 1024 Р±Р°Р№С‚, Р—Р°РґРµСЂР¶РєР°: 10 РјСЃ
+2026-12-01 00:29:37 INFO  Receiver:55 - РљР»РёРµРЅС‚ РїРѕРґРєР»СЋС‡РµРЅ: /127.0.0.1
+2026-12-01 00:29:48 INFO  Generator:68 - Р“РµРЅРµСЂР°С‚РѕСЂ Р·Р°РІРµСЂС€РёР» РѕС‚РїСЂР°РІРєСѓ.
+2026-12-01 00:29:48 INFO  Receiver:69 - РљР»РёРµРЅС‚ РѕС‚РєР»СЋС‡РёР»СЃСЏ.
+2026-12-01 00:29:48 INFO  Receiver:99 - 
+=== РЎС‚Р°С‚РёСЃС‚РёРєР° РїСЂРёРµРјР° ===
+РџСЂРёРЅСЏС‚Рѕ РїР°РєРµС‚РѕРІ: 1000
+РЎСЂРµРґРЅСЏСЏ Р·Р°РґРµСЂР¶РєР°: 0,14 РјСЃ
+РЎРєРѕСЂРѕСЃС‚СЊ РїСЂРёРµРјР°: 0,67 РњР±РёС‚/СЃ
+Р’СЃРµРіРѕ РїРѕР»СѓС‡РµРЅРѕ: 1024000 Р±Р°Р№С‚

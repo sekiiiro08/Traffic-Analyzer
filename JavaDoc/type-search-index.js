@@ -1,0 +1,1 @@
+typeSearchIndex = [{"l":"All Classes","u":"allclasses-index.html"},{"p":"com.course.traffic.core","l":"Generator"},{"p":"com.course.traffic","l":"Launcher"},{"p":"com.course.traffic","l":"MainApp"},{"p":"com.course.traffic.core","l":"NetworkTest"},{"p":"com.course.traffic.core","l":"Packet"},{"p":"com.course.traffic.core","l":"Receiver"}];updateSearchResults();

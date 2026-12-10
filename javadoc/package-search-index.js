@@ -1,1 +1,0 @@
-packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"com.course.traffic"},{"l":"com.course.traffic.core"}];updateSearchResults();

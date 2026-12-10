@@ -14,16 +14,28 @@ import org.apache.logging.log4j.Logger;
 
 /**
  * Главный класс приложения, запускающий JavaFX интерфейс.
+ * Отвечает за создание графического окна, вкладок и обработку нажатий кнопок.
  */
 public class MainApp extends Application {
+    /** Логгер для записи событий работы приложения. */
     private static final Logger logger = LogManager.getLogger(MainApp.class);
 
+    /** Текстовая область для вывода логов и статистики в интерфейсе. */
     private TextArea logArea;
 
+    /**
+     * Главный метод, запускающий JavaFX-приложение.
+     * @param args Аргументы командной строки.
+     */
     public static void main(String[] args) {
         launch(args);
     }
 
+    /**
+     * Метод инициализации и отображения главного окна приложения.
+     * Создает вкладки, область логов и настраивает сцену.
+     * @param primaryStage Главное окно (Stage) приложения.
+     */
     @Override
     public void start(Stage primaryStage) {
         primaryStage.setTitle("Тестирование сетевой нагрузки");
@@ -52,13 +64,22 @@ public class MainApp extends Application {
     }
 
     /**
-     * Вспомогательный метод для создания поля ввода с подписью.
-     * Убирает дублирование кода.
+     * Вспомогательный метод для добавления поля ввода с подписью в GridPane.
+     * Убирает дублирование кода при создании интерфейса.
+     * @param grid Сетка (GridPane), в которую добавляется элемент.
+     * @param row Номер строки для размещения.
+     * @param labelText Текст подписи.
+     * @param textField Поле ввода.
      */
     private void addFieldToGrid(GridPane grid, int row, String labelText, TextField textField) {
         grid.addRow(row, new Label(labelText), textField);
     }
 
+    /**
+     * Создает и настраивает панель для вкладки "Генератор".
+     * Содержит поля ввода параметров и кнопки управления.
+     * @return Корневой контейнер (VBox) для вкладки.
+     */
     private VBox createGeneratorPane() {
         GridPane grid = new GridPane();
         grid.setPadding(new Insets(10));
@@ -122,6 +143,11 @@ public class MainApp extends Application {
         return vbox;
     }
 
+    /**
+     * Создает и настраивает панель для вкладки "Приемник".
+     * Содержит поле ввода порта и кнопки управления.
+     * @return Корневой контейнер (VBox) для вкладки.
+     */
     private VBox createReceiverPane() {
         GridPane grid = new GridPane();
         grid.setPadding(new Insets(10));

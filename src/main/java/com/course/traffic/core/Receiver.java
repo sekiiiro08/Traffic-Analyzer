@@ -12,20 +12,28 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Класс, реализующий приемник сетевого трафика.
+ * Класс-приемник трафика.
  * Слушает указанный порт, принимает пакеты и собирает статистику.
+ * Реализует интерфейс Runnable для работы в отдельном потоке.
  */
 public class Receiver implements Runnable {
+    /** Логгер для записи событий приемника. */
     private static final Logger logger = LogManager.getLogger(Receiver.class);
 
+    /** Порт для прослушивания. */
     private final int port;
+    /** Текстовая область для вывода логов в интерфейсе. */
     private final TextArea uiLogArea;
+    /** Флаг, указывающий на необходимость продолжения работы. */
     private volatile boolean running = true;
 
     /** Список задержек для каждого принятого пакета (в наносекундах). */
     private final List<Long> latencies = new ArrayList<>();
+    /** Общий объем полученных данных в байтах. */
     private long totalBytesReceived = 0;
+    /** Время начала приема (в наносекундах). */
     private long startTime;
+    /** Количество принятых пакетов. */
     private int packetsReceived = 0;
 
     /**
@@ -45,12 +53,20 @@ public class Receiver implements Runnable {
         running = false;
     }
 
+    /**
+     * Вспомогательный метод для безопасного вывода сообщений в UI.
+     * @param message Текст сообщения для вывода.
+     */
     private void logToUi(String message) {
         if (uiLogArea != null) {
             Platform.runLater(() -> uiLogArea.appendText(message + "\n"));
         }
     }
 
+    /**
+     * Основной метод выполнения потока.
+     * Открывает серверный сокет, принимает пакеты и собирает статистику.
+     */
     @Override
     public void run() {
         logger.info("Приемник запущен на порту {}", port);
@@ -91,7 +107,7 @@ public class Receiver implements Runnable {
     }
 
     /**
-     * Выводит итоговую статистику в консоль и UI.
+     * Вычисляет и выводит итоговую статистику приема.
      * Использует Stream API для вычисления среднего значения задержки.
      */
     private void printStatistics() {

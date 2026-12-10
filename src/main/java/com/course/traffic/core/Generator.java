@@ -10,25 +10,38 @@ import java.net.Socket;
 import java.util.Random;
 
 /**
- * Конструктор генератора трафика.
- * @param targetHost IP-адрес или хост назначения.
- * @param targetPort Порт назначения.
- * @param packetCount Общее количество пакетов для отправки.
- * @param packetSize Размер каждого пакета в байтах.
- * @param delayMs Задержка между отправками пакетов в миллисекундах.
- * @param uiLogArea Текстовое поле для вывода логов в UI.
+ * Класс-генератор сетевого трафика.
+ * Отправляет пакеты на указанный хост и порт с заданной частотой.
+ * Реализует интерфейс Runnable для работы в отдельном потоке.
  */
 public class Generator implements Runnable {
+    /** Логгер для записи событий генератора. */
     private static final Logger logger = LogManager.getLogger(Generator.class);
 
+    /** IP-адрес или хост назначения. */
     private final String targetHost;
+    /** Порт назначения. */
     private final int targetPort;
+    /** Количество пакетов для отправки. */
     private final int packetCount;
+    /** Размер каждого пакета в байтах. */
     private final int packetSize;
+    /** Задержка между отправками пакетов в миллисекундах. */
     private final int delayMs;
+    /** Текстовая область для вывода логов в интерфейсе. */
     private final TextArea uiLogArea;
+    /** Флаг, указывающий на необходимость продолжения работы. */
     private volatile boolean running = true;
 
+    /**
+     * Конструктор генератора трафика.
+     * @param targetHost IP-адрес или хост назначения.
+     * @param targetPort Порт назначения.
+     * @param packetCount Общее количество пакетов для отправки.
+     * @param packetSize Размер каждого пакета в байтах.
+     * @param delayMs Задержка между отправками пакетов в миллисекундах.
+     * @param uiLogArea Текстовое поле для вывода логов в UI.
+     */
     public Generator(String targetHost, int targetPort, int packetCount, int packetSize, int delayMs, TextArea uiLogArea) {
         this.targetHost = targetHost;
         this.targetPort = targetPort;
@@ -38,16 +51,28 @@ public class Generator implements Runnable {
         this.uiLogArea = uiLogArea;
     }
 
+    /**
+     * Останавливает работу генератора, изменяя флаг running на false.
+     */
     public void stop() {
         running = false;
     }
 
+    /**
+     * Вспомогательный метод для безопасного вывода сообщений в UI.
+     * Использует Platform.runLater для обновления интерфейса из фонового потока.
+     * @param message Текст сообщения для вывода.
+     */
     private void logToUi(String message) {
         if (uiLogArea != null) {
             Platform.runLater(() -> uiLogArea.appendText(message + "\n"));
         }
     }
 
+    /**
+     * Основной метод выполнения потока.
+     * Устанавливает соединение, генерирует и отправляет пакеты.
+     */
     @Override
     public void run() {
         String startMsg = String.format("Генератор запущен. Цель: %s:%d, Пакетов: %d, Размер: %d байт, Задержка: %d мс",

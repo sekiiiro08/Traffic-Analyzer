@@ -4,13 +4,17 @@ import java.io.Serializable;
 
 /**
  * Класс, представляющий пакет данных для передачи по сети.
- * Реализует Serializable для возможности сериализации при передаче через сокеты.
+ * Реализует интерфейс Serializable для возможности сериализации при передаче через сокеты.
  */
 public class Packet implements Serializable {
+    /** Уникальный идентификатор версии класса для сериализации. */
     private static final long serialVersionUID = 1L;
 
+    /** Уникальный идентификатор пакета. */
     private final long id;
+    /** Полезная нагрузка (данные) пакета. */
     private final byte[] payload;
+    /** Время отправки пакета (в наносекундах). */
     private final long sendTime;
 
     /**
@@ -24,12 +28,21 @@ public class Packet implements Serializable {
         this.sendTime = System.nanoTime();
     }
 
-    /** @return Уникальный идентификатор пакета. */
+    /**
+     * Возвращает уникальный идентификатор пакета.
+     * @return Идентификатор пакета.
+     */
     public long getId() { return id; }
 
-    /** @return Полезная нагрузка пакета (массив байтов). */
+    /**
+     * Возвращает полезную нагрузку пакета.
+     * @return Массив байтов с данными.
+     */
     public byte[] getPayload() { return payload; }
 
-    /** @return Время отправки пакета в наносекундах. */
+    /**
+     * Возвращает время отправки пакета.
+     * @return Время отправки в наносекундах.
+     */
     public long getSendTime() { return sendTime; }
 }

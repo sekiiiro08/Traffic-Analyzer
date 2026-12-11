@@ -25,7 +25,7 @@ public class Packet implements Serializable {
     public Packet(long id, byte[] payload) {
         this.id = id;
         this.payload = payload;
-        this.sendTime = System.nanoTime();
+        this.sendTime = System.currentTimeMillis();
     }
 
     /**

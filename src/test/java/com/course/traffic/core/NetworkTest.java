@@ -14,9 +14,9 @@ public class NetworkTest {
     @Test
     public void testPacketCreation() {
         byte[] data = new byte[]{1, 2, 3};
-        long before = System.nanoTime();
+        long before = System.currentTimeMillis();
         Packet packet = new Packet(1, data);
-        long after = System.nanoTime();
+        long after = System.currentTimeMillis();
 
         assertEquals(1, packet.getId());
         assertArrayEquals(data, packet.getPayload());

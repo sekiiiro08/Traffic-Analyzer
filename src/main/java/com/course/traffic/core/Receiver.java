@@ -85,7 +85,7 @@ public class Receiver implements Runnable {
                 while (running) {
                     try {
                         Packet packet = (Packet) ois.readObject();
-                        long receiveTime = System.nanoTime();
+                        long receiveTime = System.currentTimeMillis();
 
                         latencies.add(receiveTime - packet.getSendTime());
                         totalBytesReceived += packet.getPayload().length;
@@ -117,7 +117,7 @@ public class Receiver implements Runnable {
         double avgLatencyMs = latencies.stream()
                 .mapToDouble(Long::doubleValue)
                 .average()
-                .orElse(0.0) / 1_000_000.0;
+                .orElse(0.0);
 
         double speedMbps = (totalBytesReceived * 8) / (durationSeconds * 1_000_000.0);
 
